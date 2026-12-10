@@ -21,7 +21,7 @@ LLM_MODEL=google_genai:gemini-2.5-flash
 ## Run Locally
 
 ```powershell
-python app.py
+python run.py
 ```
 
 Open `http://127.0.0.1:5000` in your browser, or send a request directly:
@@ -42,4 +42,4 @@ Invoke-RestMethod -Uri http://127.0.0.1:5000/chat -Method Post -ContentType "app
 2. **Via GitHub Import in Vercel Dashboard**:
    - Import the repository and set **Root Directory** to `agent_chatbot`.
    - Add `GOOGLE_API_KEY` (and optionally `LLM_MODEL`) under **Settings → Environment Variables**.
-   - Deploy (`api/index.py` and `vercel.json` rewrite all traffic to the Flask `app`).
+   - Deploy (configured in `pyproject.toml` with `entrypoint = "run:app"` so Vercel serves `run.py` directly without `vercel.json` URL rewrites).
