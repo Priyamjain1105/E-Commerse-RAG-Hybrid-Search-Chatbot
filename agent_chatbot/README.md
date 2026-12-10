@@ -42,4 +42,4 @@ Invoke-RestMethod -Uri http://127.0.0.1:5000/chat -Method Post -ContentType "app
 2. **Via GitHub Import in Vercel Dashboard**:
    - Import the repository and set **Root Directory** to `agent_chatbot`.
    - Add `GOOGLE_API_KEY` (and optionally `LLM_MODEL`) under **Settings → Environment Variables**.
-   - Deploy (`api/index.py` and `vercel.json` route all traffic to the Flask `app`).
+   - Deploy (`vercel.json` builds `app.py` with `@vercel/python` and routes all traffic to it).
