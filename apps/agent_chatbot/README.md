@@ -11,7 +11,7 @@ uv venv
 uv pip install -r requirements.txt
 ```
 
-Set your Google Gemini API key in `agent_chatbot\.env` (see `.env.example`):
+Set your Google Gemini API key in `.env` (in this folder or the repository root; see `.env.example`):
 
 ```env
 GOOGLE_API_KEY=your_google_api_key_here

@@ -12,9 +12,10 @@ from typing import Any
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 
-_ENV_PATH = Path(__file__).resolve().parent / ".env"
-if _ENV_PATH.exists():
-    load_dotenv(dotenv_path=_ENV_PATH, override=True)
+_BASE_DIR = Path(__file__).resolve().parent
+for _env_path in (_BASE_DIR.parent / ".env", _BASE_DIR / ".env"):
+    if _env_path.exists():
+        load_dotenv(dotenv_path=_env_path, override=True)
 
 _BINARY_OPERATORS: dict[type[ast.operator], Any] = {
     ast.Add: operator.add,
@@ -117,7 +118,7 @@ def ask_agent(user_message: str) -> str:
         api_key = (os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY") or "").strip()
         if not api_key or api_key == "your_google_api_key_here":
             raise RuntimeError(
-                f"GOOGLE_API_KEY is not set. Add it to {_ENV_PATH.name} or your environment variables."
+                "GOOGLE_API_KEY is not set. Add it to .env or your environment variables."
             )
         os.environ["GOOGLE_API_KEY"] = api_key
 

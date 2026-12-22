@@ -1,0 +1,683 @@
+{% extends "base.html" %}
+
+{% block title %}Next Candidate{% endblock %}
+
+{% block head_content %}
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<style>
+    @keyframes fadeSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-up {
+        animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    .input-shell:focus-within {
+        border-color: rgba(129, 140, 248, 0.7);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.14);
+    }
+
+    /* Compact, recruiter-friendly Markdown rhythm */
+    .md-body {
+        font-size: 0.875rem;
+        /* 14px */
+        line-height: 1.58;
+        color: #d4d4d8;
+    }
+
+    .md-body.has-subcards {
+        padding: 0.75rem !important;
+    }
+
+    .md-body>*:first-child {
+        margin-top: 0;
+    }
+
+    .md-body>*:last-child {
+        margin-bottom: 0;
+    }
+
+    .md-body p {
+        margin: 0.45rem 0;
+    }
+
+    .md-body hr {
+        display: none;
+    }
+
+    .md-body h1,
+    .md-body h2,
+    .md-body h3,
+    .md-body h4 {
+        color: #f4f4f5;
+        font-weight: 600;
+        margin: 0.85rem 0 0.3rem;
+        letter-spacing: -0.01em;
+    }
+
+    .md-body h2 {
+        font-size: 0.95rem;
+    }
+
+    .md-body h3 {
+        font-size: 0.875rem;
+        color: #e4e4e7;
+    }
+
+    .md-body ul,
+    .md-body ol {
+        margin: 0.35rem 0;
+        padding-left: 1.15rem;
+    }
+
+    .md-body ul {
+        list-style-type: disc;
+    }
+
+    .md-body ol {
+        list-style-type: decimal;
+    }
+
+    .md-body li {
+        margin: 0.2rem 0;
+    }
+
+    .md-body li::marker {
+        color: #818cf8;
+    }
+
+    .md-body strong {
+        color: #fafafa;
+        font-weight: 600;
+    }
+
+    .md-body code {
+        background: rgba(39, 39, 42, 0.85);
+        border: 1px solid rgba(63, 63, 70, 0.7);
+        padding: 0.08rem 0.32rem;
+        border-radius: 0.35rem;
+        font-size: 0.8rem;
+        color: #c7d2fe;
+    }
+
+    .code-slot-wrap {
+        border: 1px solid #27272a;
+        border-radius: 0.65rem;
+        background: #09090b;
+        margin: 0.55rem 0;
+        overflow: hidden;
+    }
+
+    .code-slot-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.35rem 0.65rem;
+        background: #111115;
+        border-bottom: 1px solid #27272a;
+        font-size: 0.7rem;
+        color: #94a3b8;
+    }
+
+    .code-slot-wrap pre {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0.7rem 0.85rem;
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow-x: visible;
+    }
+
+    .code-slot-wrap pre code {
+        background: transparent;
+        border: none;
+        padding: 0;
+        font-size: 0.8rem;
+        color: #bae6fd;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    .copy-code-btn {
+        font-size: 0.7rem;
+        padding: 0.18rem 0.55rem;
+        border-radius: 0.4rem;
+        background: #18181b;
+        border: 1px solid #3f3f46;
+        color: #e4e4e7;
+        cursor: pointer;
+    }
+
+    .copy-code-btn:hover {
+        background: #27272a;
+    }
+
+    .md-body table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0.55rem 0;
+        font-size: 0.8125rem;
+        /* 13px */
+    }
+
+    .md-body th,
+    .md-body td {
+        border: 1px solid #27272a;
+        padding: 0.45rem 0.6rem;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .md-body th {
+        background: rgba(39, 39, 42, 0.7);
+        color: #f4f4f5;
+        font-weight: 600;
+    }
+
+    .pitch-body {
+        font-size: 0.925rem;
+        line-height: 1.68;
+        color: #f4f4f5;
+    }
+
+    .tab-btn[aria-selected="true"] {
+        background: rgba(99, 102, 241, 0.16);
+        color: #eef2ff;
+        border-color: rgba(129, 140, 248, 0.45);
+    }
+
+    @media print {
+
+        #search-container,
+        #loading-state,
+        #reset-btn,
+        #print-btn,
+        #tab-bar,
+        .copy-btn,
+        .copy-code-btn {
+            display: none !important;
+        }
+
+        .tab-panel {
+            display: block !important;
+            margin-bottom: 1rem;
+        }
+
+        body {
+            background: #fff !important;
+            color: #111 !important;
+        }
+
+        section {
+            break-inside: avoid;
+            border-color: #d4d4d8 !important;
+            background: #fff !important;
+        }
+
+        section>header {
+            break-after: avoid;
+        }
+
+        .md-body,
+        .md-body h2,
+        .md-body h3,
+        .md-body strong,
+        .md-body td,
+        .md-body th,
+        .pitch-body {
+            color: #111 !important;
+        }
+
+        .md-body th,
+        .md-body td {
+            border-color: #d4d4d8 !important;
+            background: #fff !important;
+        }
+    }
+
+
+    /* Smooth tab panel switch */
+    .tab-panel:not(.hidden) {
+        animation: panelFadeIn 0.22s ease-out forwards;
+    }
+
+    @keyframes panelFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Staggered mini-card reveal */
+    .subcard-enter {
+        opacity: 0;
+        animation: subcardSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .subcard-enter:hover {
+        border-color: rgba(129, 140, 248, 0.35);
+        transform: translateY(-1px);
+    }
+
+    @keyframes subcardSlide {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Crisp copy button feedback */
+    .copy-btn,
+    .copy-code-btn {
+        transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:active,
+    .copy-code-btn:active {
+        transform: scale(0.95);
+    }
+
+    /* Respect user accessibility preferences */
+    @media (prefers-reduced-motion: reduce) {
+
+        .animate-fade-up,
+        .tab-panel:not(.hidden),
+        .subcard-enter {
+            animation: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="flex-1 flex flex-col max-w-4xl w-full mx-auto px-4 sm:px-6">
+
+    <!-- Search / Hero -->
+    <div id="search-container"
+        class="flex-1 flex flex-col items-center justify-center py-10 transition-all duration-200">
+        <div id="hero-intro" class="text-center mb-7 max-w-lg animate-fade-up">
+            <div
+                class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-[11px] font-medium mb-3">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                Recruiter Prep in One Click
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-2">
+                Prep for the call in 10 seconds.
+            </h1>
+            <p class="text-xs sm:text-sm text-zinc-400">
+                Role brief, call script, target companies, and Naukri Boolean strings—ready to copy.
+            </p>
+        </div>
+
+        <form id="role-form" class="w-full max-w-2xl">
+            <div
+                class="input-shell flex items-center bg-zinc-900/90 border border-zinc-800 rounded-xl p-1.5 transition-all">
+                <div class="pl-3 pr-2 text-zinc-500">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </div>
+                <input type="text" id="role-input" name="role" autocomplete="off"
+                    placeholder="Role, company &amp; city (e.g., AXA - Contract Management - Bangalore)"
+                    class="w-full bg-transparent text-zinc-100 placeholder-zinc-500 text-sm py-2 px-1.5 focus:outline-none"
+                    required />
+                <button type="submit"
+                    class="shrink-0 inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg transition-all">
+                    <span>Explore</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </form>
+
+        <div id="example-chips" class="flex flex-wrap items-center justify-center gap-2 mt-4">
+            <button type="button"
+                class="chip text-[11px] px-3 py-1 rounded-full bg-zinc-900/70 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 transition-colors">
+                AXA Global Business Services - Contract Management - Bangalore
+            </button>
+            <button type="button"
+                class="chip text-[11px] px-3 py-1 rounded-full bg-zinc-900/70 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 transition-colors">
+                WTW - Senior Analyst, Procurement &amp; Travel (Source to Pay) - Mumbai
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading-state" class="hidden w-full max-w-xl mx-auto py-8">
+        <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-4 flex items-center gap-3">
+            <i data-lucide="loader-2" class="w-4 h-4 text-indigo-400 animate-spin shrink-0"></i>
+            <div>
+                <p class="text-xs sm:text-sm font-medium text-zinc-200">Building recruiter playbook</p>
+                <p id="loading-step" class="text-[11px] text-zinc-500">Summarizing role &amp; responsibilities</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div id="result-container" class="hidden w-full mx-auto pb-14 space-y-4 animate-fade-up">
+        <!-- Context Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+            <div class="flex items-center gap-2 min-w-0">
+                <span
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-zinc-100 truncate">
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i>
+                    <span id="result-role-title" class="truncate"></span>
+                </span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button id="print-btn" type="button"
+                    class="inline-flex items-center gap-1 text-xs text-zinc-300 hover:text-white px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 hover:bg-zinc-900 transition-colors">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    Export PDF
+                </button>
+                <button id="reset-btn" type="button"
+                    class="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white px-2.5 py-1.5 rounded-lg border border-zinc-800 hover:bg-zinc-900 transition-colors">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    New Role
+                </button>
+            </div>
+        </div>
+
+        <!-- Action Tabs -->
+        <div id="tab-bar" role="tablist" class="flex flex-wrap items-center gap-1.5">
+            <button type="button" role="tab" aria-selected="true" data-tab="panel-brief"
+                class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 text-xs font-medium text-zinc-300 hover:text-white transition-colors">
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-indigo-400"></i>
+                Role Brief
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="panel-pitch"
+                class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 text-xs font-medium text-zinc-300 hover:text-white transition-colors">
+                <i data-lucide="phone-call" class="w-3.5 h-3.5 text-emerald-400"></i>
+                60s Pitch & Screening Question's
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="panel-targets"
+                class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 text-xs font-medium text-zinc-300 hover:text-white transition-colors">
+                <i data-lucide="building-2" class="w-3.5 h-3.5 text-amber-400"></i>
+                Target Companies
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="panel-queries"
+                class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 text-xs font-medium text-zinc-300 hover:text-white transition-colors">
+                <i data-lucide="terminal" class="w-3.5 h-3.5 text-sky-400"></i>
+                Naukri Boolean
+            </button>
+        </div>
+
+        <!-- Tab 1: Brief -->
+        <section id="panel-brief" class="tab-panel bg-zinc-900/70 border border-zinc-800/90 rounded-xl overflow-hidden">
+            <header class="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800/80 bg-zinc-950/40">
+                <span class="text-xs font-medium text-indigo-300">Role Simple Understanding</span>
+                <button type="button" data-copy-slot="result-summary"
+                    class="copy-btn text-[11px] px-2 py-0.5 rounded border border-zinc-700/80 text-zinc-300 hover:bg-zinc-800">
+                    Copy
+                </button>
+            </header>
+            <div id="result-summary" class="md-body p-4 sm:p-5 overflow-x-auto"></div>
+        </section>
+
+        <!-- Tab 2: Pitch -->
+        <section id="panel-pitch"
+            class="tab-panel hidden bg-zinc-900/70 border border-emerald-500/20 rounded-xl overflow-hidden">
+            <header class="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800/80 bg-emerald-950/20">
+                <span class="text-xs font-medium text-emerald-300">Call Script (Read Aloud)</span>
+                <button type="button" data-copy-slot="result-pitch"
+                    class="copy-btn text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-200 hover:bg-emerald-500/25">
+                    Copy Script
+                </button>
+            </header>
+            <div id="result-pitch" class="md-body pitch-body p-4 sm:p-5 overflow-x-auto"></div>
+        </section>
+
+        <!-- Tab 3: Targets -->
+        <section id="panel-targets"
+            class="tab-panel hidden bg-zinc-900/70 border border-zinc-800/90 rounded-xl overflow-hidden">
+            <header class="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800/80 bg-zinc-950/40">
+                <span class="text-xs font-medium text-amber-300">Target Companies &amp; Designations</span>
+                <button type="button" data-copy-slot="result-targets"
+                    class="copy-btn text-[11px] px-2 py-0.5 rounded border border-zinc-700/80 text-zinc-300 hover:bg-zinc-800">
+                    Copy
+                </button>
+            </header>
+            <div id="result-targets" class="md-body p-4 sm:p-5 overflow-x-auto"></div>
+        </section>
+
+        <!-- Tab 4: Naukri Boolean -->
+        <section id="panel-queries"
+            class="tab-panel hidden bg-zinc-900/70 border border-zinc-800/90 rounded-xl overflow-hidden">
+            <header class="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800/80 bg-zinc-950/40">
+                <span class="text-xs font-medium text-sky-300">Naukri Boolean Search Strings</span>
+                <button type="button" data-copy-slot="result-queries"
+                    class="copy-btn text-[11px] px-2 py-0.5 rounded border border-zinc-700/80 text-zinc-300 hover:bg-zinc-800">
+                    Copy All
+                </button>
+            </header>
+            <div id="result-queries" class="md-body p-4 sm:p-5 overflow-x-auto"></div>
+        </section>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const form = document.getElementById('role-form');
+    const roleInput = document.getElementById('role-input');
+    const searchContainer = document.getElementById('search-container');
+    const heroIntro = document.getElementById('hero-intro');
+    const exampleChips = document.getElementById('example-chips');
+    const loadingState = document.getElementById('loading-state');
+    const loadingStep = document.getElementById('loading-step');
+    const resultContainer = document.getElementById('result-container');
+    const resultRoleTitle = document.getElementById('result-role-title');
+    const resultSummary = document.getElementById('result-summary');
+    const resultPitch = document.getElementById('result-pitch');
+    const resultTargets = document.getElementById('result-targets');
+    const resultQueries = document.getElementById('result-queries');
+    const resetBtn = document.getElementById('reset-btn');
+    const printBtn = document.getElementById('print-btn');
+
+    const escapeHtml = (s = '') => String(s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const cleanMarkdown = (text = '') => String(text)
+        .trim()
+        .replace(/^```(?:markdown|md)?\s*\n/i, '')
+        .replace(/\n```\s*$/i, '');
+
+    const enhanceCodeBlocks = (container) => {
+        container.querySelectorAll('pre').forEach((pre) => {
+            if (pre.parentElement?.classList.contains('code-slot-wrap')) return;
+            const wrapper = document.createElement('div');
+            wrapper.className = 'code-slot-wrap';
+
+            const bar = document.createElement('div');
+            bar.className = 'code-slot-bar';
+
+            const label = document.createElement('span');
+            label.textContent = 'Boolean String';
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'copy-code-btn';
+            btn.textContent = 'Copy';
+            btn.addEventListener('click', async () => {
+                const codeText = pre.querySelector('code')?.innerText || pre.innerText || '';
+                await navigator.clipboard.writeText(codeText.trim());
+                btn.textContent = 'Copied';
+                setTimeout(() => { btn.textContent = 'Copy'; }, 1300);
+            });
+
+            bar.appendChild(label);
+            bar.appendChild(btn);
+
+            pre.parentNode.insertBefore(wrapper, pre);
+            wrapper.appendChild(bar);
+            wrapper.appendChild(pre);
+        });
+    };
+
+
+    const renderMarkdown = (el, text = '', fallback = 'None returned.') => {
+        const cleaned = cleanMarkdown(text);
+        if (!cleaned) {
+            el.innerHTML = `<p class="text-zinc-500">${escapeHtml(fallback)}</p>`;
+            return;
+        }
+
+        // Split on Markdown horizontal rules (---, ***, ___) into separate cards
+        const sections = cleaned
+            .split(/\n\s*(?:---+|\*\*\*+|___+)\s*\n/)
+            .map(s => s.trim())
+            .filter(Boolean);
+
+        // If there are no dividers, render normally inside the single box
+        if (sections.length <= 1) {
+            const html = marked.parse(cleaned, { gfm: true, breaks: true });
+            el.innerHTML = DOMPurify.sanitize(html);
+            enhanceCodeBlocks(el);
+            return;
+        }
+
+        // Wrap each chunk in its own sub-card
+        el.innerHTML = '';
+        const stack = document.createElement('div');
+        stack.className = 'space-y-3';
+
+        sections.forEach((sectionMd, idx) => {
+            const card = document.createElement('div');
+            card.className = 'subcard-enter rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-4';
+            card.style.animationDelay = `${Math.min(idx * 55, 280)}ms`;
+            card.innerHTML = DOMPurify.sanitize(
+                marked.parse(sectionMd, { gfm: true, breaks: true })
+            );
+            enhanceCodeBlocks(card);
+            stack.appendChild(card);
+        });
+
+
+        el.appendChild(stack);
+    };
+
+
+    const setActiveTab = (panelId) => {
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+            btn.setAttribute('aria-selected', String(btn.dataset.tab === panelId));
+        });
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== panelId);
+        });
+    };
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-copy-slot]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const target = document.getElementById(btn.dataset.copySlot);
+            if (!target) return;
+            await navigator.clipboard.writeText(target.innerText.trim());
+            const prev = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(() => { btn.textContent = prev; }, 1300);
+        });
+    });
+
+    printBtn?.addEventListener('click', () => window.print());
+
+    document.querySelectorAll('.chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+            roleInput.value = chip.textContent.trim();
+            form.requestSubmit();
+        });
+    });
+
+    resetBtn.addEventListener('click', () => {
+        resultContainer.classList.add('hidden');
+        heroIntro.classList.remove('hidden');
+        exampleChips.classList.remove('hidden');
+        searchContainer.classList.add('flex-1', 'justify-center', 'py-10');
+        searchContainer.classList.remove('pt-4', 'pb-3');
+        roleInput.value = '';
+        roleInput.focus();
+    });
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const role = roleInput.value.trim();
+        if (!role) return;
+
+        heroIntro.classList.add('hidden');
+        exampleChips.classList.add('hidden');
+        searchContainer.classList.remove('flex-1', 'justify-center', 'py-10');
+        searchContainer.classList.add('pt-4', 'pb-3');
+        resultContainer.classList.add('hidden');
+        loadingState.classList.remove('hidden');
+
+        const steps = [
+            'Summarizing role & responsibilities',
+            'Mapping target companies & titles',
+            'Drafting call script & Boolean queries'
+        ];
+        let i = 0;
+        const timer = setInterval(() => {
+            loadingStep.textContent = steps[++i % steps.length];
+        }, 700);
+
+        try {
+            const res = await fetch('/api/analyze-role', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ role })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Request failed');
+
+            resultRoleTitle.textContent = data.role || role;
+            renderMarkdown(resultSummary, data.layman_summary, 'No summary returned.');
+            renderMarkdown(resultPitch, data.candidate_pitch_60s, 'No pitch returned.');
+            renderMarkdown(resultTargets, data.target_companies_and_designations, 'No targets returned.');
+            renderMarkdown(resultQueries, data.naukri_search_query, 'No queries returned.');
+
+            setActiveTab('panel-brief');
+            loadingState.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+            lucide.createIcons();
+        } catch (err) {
+            resultRoleTitle.textContent = role;
+            resultSummary.innerHTML = `<p class="text-rose-400">${escapeHtml(err.message)}</p>`;
+            resultPitch.innerHTML = '';
+            resultTargets.innerHTML = '';
+            resultQueries.innerHTML = '';
+            setActiveTab('panel-brief');
+            loadingState.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+        } finally {
+            clearInterval(timer);
+        }
+    });
+</script>
+{% endblock %}

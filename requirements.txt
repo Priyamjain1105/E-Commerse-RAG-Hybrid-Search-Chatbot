@@ -1,0 +1,9 @@
+
+langchain
+langchain-google-genai
+python-dotenv
+flask-sqlalchemy
+pymysql
+flask-migrate
+flask-login
+flask-bcrypt
