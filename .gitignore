@@ -4,3 +4,7 @@ aenv/
 __pycache__/
 *.pyc
 plans.md
+experiment_h/
+health_supplements/
+wi_langraphv2/
+flaskbl/

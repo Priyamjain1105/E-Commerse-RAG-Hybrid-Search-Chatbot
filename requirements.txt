@@ -7,3 +7,7 @@ pymysql
 flask-migrate
 flask-login
 flask-bcrypt
+pymupdf
+tiktoken
+langchain_ollama 
+faiss-cpu
