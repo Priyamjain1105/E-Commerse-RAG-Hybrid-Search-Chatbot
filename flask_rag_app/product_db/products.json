@@ -1,0 +1,182 @@
+[
+    {
+        "id": 1,
+        "name": "Men's Cotton Casual T-Shirt",
+        "description": "Comfortable round-neck cotton t-shirt for men. Soft breathable fabric, regular fit, suitable for daily wear and summer outings.",
+        "category": "Men Clothing"
+    },
+    {
+        "id": 2,
+        "name": "Men's Slim Fit Denim Jeans",
+        "description": "Stylish slim-fit blue denim jeans for men. Durable cotton denim, stretchable waist and suitable for casual everyday outfits.",
+        "category": "Men Clothing"
+    },
+    {
+        "id": 3,
+        "name": "Men's Formal Office Shirt",
+        "description": "Full-sleeve formal shirt for men made from breathable cotton blend fabric. Ideal for office, meetings and professional occasions.",
+        "category": "Men Clothing"
+    },
+    {
+        "id": 4,
+        "name": "Men's Winter Hooded Sweatshirt",
+        "description": "Warm fleece-lined hoodie for men with adjustable drawstring hood and front pocket. Perfect for cold weather and winter casual wear.",
+        "category": "Men Winter Wear"
+    },
+    {
+        "id": 5,
+        "name": "Men's Lightweight Summer Shorts",
+        "description": "Breathable cotton shorts for men with elastic waistband and side pockets. Comfortable for summer, sports and casual home wear.",
+        "category": "Men Summer Wear"
+    },
+    {
+        "id": 6,
+        "name": "Women's Floral Summer Kurti",
+        "description": "Lightweight cotton floral printed kurti for women. Breathable material, comfortable fit and suitable for daily wear during summer.",
+        "category": "Women Clothing"
+    },
+    {
+        "id": 7,
+        "name": "Women's High Waist Jeans",
+        "description": "Trendy high-waisted denim jeans for women with a comfortable stretch fit. Suitable for casual outings and everyday fashion.",
+        "category": "Women Clothing"
+    },
+    {
+        "id": 8,
+        "name": "Women's Casual Cotton Top",
+        "description": "Stylish short-sleeve cotton top for women. Soft, breathable and lightweight design for college, shopping and everyday wear.",
+        "category": "Women Clothing"
+    },
+    {
+        "id": 9,
+        "name": "Women's Winter Woolen Sweater",
+        "description": "Soft knitted wool-blend sweater for women. Provides warmth during winter and features a comfortable regular fit.",
+        "category": "Women Winter Wear"
+    },
+    {
+        "id": 10,
+        "name": "Women's Summer Maxi Dress",
+        "description": "Flowy floral maxi dress for women made with lightweight breathable fabric. Perfect for summer vacations, parties and casual outings.",
+        "category": "Women Summer Wear"
+    },
+    {
+        "id": 11,
+        "name": "Boys' Printed Cotton T-Shirt",
+        "description": "Colourful printed round-neck cotton t-shirt for boys. Soft, breathable and comfortable for school holidays and everyday play.",
+        "category": "Boys Clothing"
+    },
+    {
+        "id": 12,
+        "name": "Boys' Casual Denim Jeans",
+        "description": "Durable denim jeans for boys with an adjustable waistband and comfortable fit. Suitable for everyday use and outdoor activities.",
+        "category": "Boys Clothing"
+    },
+    {
+        "id": 13,
+        "name": "Boys' Winter Puffer Jacket",
+        "description": "Warm padded winter jacket for boys with zip closure and hood. Designed to protect children from cold weather.",
+        "category": "Boys Winter Wear"
+    },
+    {
+        "id": 14,
+        "name": "Boys' Summer Cotton Shorts",
+        "description": "Lightweight cotton shorts for boys with elastic waist and comfortable fit. Ideal for summer playtime and outdoor activities.",
+        "category": "Boys Summer Wear"
+    },
+    {
+        "id": 15,
+        "name": "Girls' Floral Party Frock",
+        "description": "Beautiful floral printed party frock for girls with soft lining and comfortable fabric. Suitable for birthdays and family occasions.",
+        "category": "Girls Clothing"
+    },
+    {
+        "id": 16,
+        "name": "Girls' Cotton Leggings",
+        "description": "Stretchable cotton leggings for girls with elastic waistband. Comfortable for daily wear, school and pairing with kurtis.",
+        "category": "Girls Clothing"
+    },
+    {
+        "id": 17,
+        "name": "Kids' Unisex Winter Hoodie",
+        "description": "Warm fleece hoodie for children with a soft inner lining and front pocket. Suitable for boys and girls during winter.",
+        "category": "Kids Winter Wear"
+    },
+    {
+        "id": 18,
+        "name": "Kids' Summer Cotton Night Suit",
+        "description": "Soft breathable cotton nightwear set for children. Lightweight short-sleeve top and pajama combination for comfortable summer sleep.",
+        "category": "Kids Summer Wear"
+    },
+    {
+        "id": 19,
+        "name": "Men's Running Sports Shoes",
+        "description": "Lightweight running shoes for men with cushioned sole, breathable mesh upper and anti-slip grip. Suitable for jogging and gym workouts.",
+        "category": "Men Footwear"
+    },
+    {
+        "id": 20,
+        "name": "Women's Casual Sneakers",
+        "description": "Trendy casual sneakers for women with cushioned insoles and lightweight construction. Suitable for college, walking and everyday outfits.",
+        "category": "Women Footwear"
+    },
+    {
+        "id": 21,
+        "name": "Boys' School Shoes",
+        "description": "Black formal school shoes for boys with durable synthetic upper, comfortable inner padding and non-slip sole.",
+        "category": "Boys Footwear"
+    },
+    {
+        "id": 22,
+        "name": "Girls' Pink Sports Shoes",
+        "description": "Lightweight pink sports shoes for girls with breathable mesh fabric and flexible rubber sole. Ideal for running and outdoor play.",
+        "category": "Girls Footwear"
+    },
+    {
+        "id": 23,
+        "name": "Men's Winter Ankle Boots",
+        "description": "Stylish ankle-length boots for men with warm inner lining, durable outer material and anti-slip sole. Suitable for cold weather.",
+        "category": "Men Winter Footwear"
+    },
+    {
+        "id": 24,
+        "name": "Men's Everyday Rubber Slippers",
+        "description": "Lightweight rubber flip-flops for men with durable anti-slip sole. Comfortable for home use, bathrooms and everyday casual wear.",
+        "category": "Men Slippers"
+    },
+    {
+        "id": 25,
+        "name": "Women's Soft Cushion Slippers",
+        "description": "Soft cushioned open-toe slippers for women with lightweight sole. Designed for indoor comfort and everyday home use.",
+        "category": "Women Slippers"
+    },
+    {
+        "id": 26,
+        "name": "Kids' Cartoon Printed Slippers",
+        "description": "Fun cartoon printed slippers for children with soft footbed and flexible anti-slip sole. Suitable for indoor and outdoor use.",
+        "category": "Kids Slippers"
+    },
+    {
+        "id": 27,
+        "name": "Unisex Woolen Winter Cap",
+        "description": "Warm knitted woolen beanie cap for men and women. Soft fabric provides warmth and protection during cold winter days.",
+        "category": "Winter Accessories"
+    },
+    {
+        "id": 28,
+        "name": "Women's Thermal Innerwear Set",
+        "description": "Warm thermal top and bottom set for women made from insulating stretch fabric. Designed for layering under winter clothes.",
+        "category": "Women Winter Wear"
+    },
+    {
+        "id": 29,
+        "name": "Men's Woolen Scarf",
+        "description": "Soft winter scarf for men made from warm wool-blend fabric. Suitable for protecting the neck from cold winds.",
+        "category": "Men Winter Accessories"
+    },
+    {
+        "id": 30,
+        "name": "Unisex Cotton Summer Cap",
+        "description": "Lightweight breathable cotton baseball cap with adjustable strap. Helps provide shade during outdoor activities and sunny weather.",
+        "category": "Summer Accessories"
+    }
+]
